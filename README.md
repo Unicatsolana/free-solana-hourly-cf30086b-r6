@@ -11,9 +11,8 @@ open; the harness flattens whatever is still held at the end of the window.
 Every rule reads only bars already seen: no dev-window schedule, no
 lookahead, cold start in a fresh 72h window.
 
-<!-- make.fun badges are added when the submission repository is created:
-     the competition badge plus this repository's rank and reward badges,
-     per the kit README template. -->
+![rank](https://make.fun/badge/u-kestrel-forge-free-solana-hourly-cf30086b/Unicatsolana/free-solana-hourly-cf30086b-r6/rank.svg)
+![reward](https://make.fun/badge/u-kestrel-forge-free-solana-hourly-cf30086b/Unicatsolana/free-solana-hourly-cf30086b-r6/reward.svg)
 
 ## Strategy
 
@@ -85,3 +84,47 @@ window, twice, identical results:
 ## License
 
 MIT — see `LICENSE`.
+
+<!--
+Why the probe sleeve exists, in plain terms:
+
+The core tiers buy washed-out names with a seat near a quarter of
+equity. That size is where the money is made when a dip snaps back,
+and it is also where the damage lands when a name keeps sliding
+after the buy. The sleeve attacks the second case without touching
+the first. It watches for the weakest name on a 12-bar return, one
+down at least four percent, that the core tiers passed over. When
+cash still covers two more core seats after the core and the trend
+rider are funded, the sleeve puts a three percent position into
+that name. Three percent is small enough that its own result barely
+moves equity. Its real job is occupancy. While that small position
+sits open for up to eight bars, the core cannot throw a full seat
+into the same falling name. The probe is a placeholder that blocks
+a much larger mistake.
+
+The exit rules keep the placeholder cheap. A one and a half percent
+gain closes it, a three percent loss closes it, and eight bars
+closes it regardless. One bar of cooldown follows, so the sleeve
+cannot immediately re-enter the same slide. If a core candidate
+shows up and cash is the thing blocking it, the sleeve sells first
+and frees the cash for the next bar's decision. Priority stays
+with the core; the sleeve only spends cash the core was not using.
+
+The honest reading of the numbers: the sleeve trades themselves
+lost money in testing, about seventy three dollars across the
+rolling windows, nearly all of it in one symbol. The gain came
+from the full-size core entries that never happened because the
+probe was already sitting in that name. Seventeen rolling windows
+improved against the previous version, two got worse, and the rest
+did not change. Most of the improvement traces to one falling
+regime late in the dev data. On a fresh window the same blocking
+could just as easily stop a core entry that would have paid. That
+risk is priced into the size: three percent, one position, eight
+bars maximum. The plateau checks matter here. Seat sizes from two
+to four percent, holds from five to eight bars, and triggers from
+minus three point eight to minus four point two percent all gave
+nearly the same median, so the effect does not hang on one exact
+parameter. A nine bar hold or a minus three point five trigger
+broke the median, which marks where the placeholder stops being
+cheap insurance and starts being a position of its own.
+-->
